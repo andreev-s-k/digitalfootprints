@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровой след - Памятка по ведению соцсетей</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent-blue: #3b82f6;
+            --good-green: #10b981;
+            --bad-red: #ef4444;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dark: #1e293b
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #7e22ce 0%, #7e22ce 100%);
+            color: var(--text-dark);
+            font-family: 'Open Sans', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10%;
+            background: linear-gradient(135deg, #7e22ce 0%, #7e22ce 100%);
+            z-index: -1;
+        }
+        
+        .header {
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), transparent);
+            border-radius: 2px;
+        }
+        .header-block {
+            background-color: white;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-blue), var(--good-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: black;
+            text-shadow: 0 2px 10px rgba(59, 130, 246, 0.2);
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        
+        .section-title {
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin: 3rem 0 2rem;
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+        
+        .section-content {
+            display: none;
+        }
+        
+        .section-content.show {
+            display: block;
+        }
+        
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
+        }
+        
+        .card-header {
+            padding: 1.2rem 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .example-card {
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            border: 4px solid transparent;
+        }
+        
+        .bad-example {
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 1);
+            border-color: var(--bad-red);
+        }
+        
+        .bad-example:hover {
+            font-size: 1.35rem;
+            background: rgba(255, 230, 230, 1);
+            transform: scale(1.02);
+        }
+        
+        .good-example {
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 1);
+            border-color: var(--good-green);
+        }
+        
+        .good-example:hover {
+            
+            font-size: 1.35rem;
+            background: rgba(230, 255, 230, 1);
+            transform: scale(1.02);
+        }
+        
+        .example-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .bad-icon {
+            color: var(--bad-red);
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .good-icon {
+            color: var(--good-green);
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        ul {
+            padding-left: 1.8rem;
+            margin: 1rem 0;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        li::before {
+            content: "•";
+            color: var(--accent-blue);
+            font-weight: bold;
+            position: absolute;
+            left: -1.2rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(59, 130, 246, 0.2), transparent);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .conclusion h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .conclusion p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge-bad {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--bad-red);
+            border: 1px solid var(--bad-red);
+        }
+        
+        .badge-good {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--good-green);
+            border: 1px solid var(--good-green);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            border-top: 1px solid rgba(94, 110, 137, 0.3);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .example-image {
+            width: 100%;
+            object-fit:contain;
+            border-radius: 8px;
+            border: 2px solid;
+            margin: 1rem 0;
+        }
+        
+        .bad-example .example-image {
+            border-color: var(--bad-red);
+        }
+        
+        .good-example .example-image {
+            border-color: var(--good-green);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header container-fluid header-block">
+        <div class="container header-content">
+            <h1 class="animate__animated animate__fadeInDown">Цифровой след</h1>
+            <p style="color: var(--text-dark);" class="subtitle animate__animated animate__fadeInUp">Памятка по правильному ведению страницы в социальных сетях для формирования положительного образа</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <section class="category">
+            <h2 class="section-title" data-target="section1">1. Личная информация на странице</h2>
+            <div class="section-content" id="section1">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card bad-example">
+                            <h3 class="example-title"><span class="bad-icon">❌</span> Плохой пример</h3>
+                            <ul>
+                                <li><span class="highlight">Слишком много личных данных:</span> номер телефона, домашний адрес, расписание учёбы</li>
+                                <li><span class="highlight">Откровенные или интимные фото</span> на аватарке</li>
+                                <li><span class="highlight">Перегруженный статус:</span> эмоциональные цитаты, конфликтные высказывания, жалобы</li>
+                                <li><span class="highlight">Личные подробности:</span> отношения, перепалки, скандалы</li>
+                            </ul>
+                            <img src="pictures/bad/personalinfonumber.jpg" alt="Плохой пример личной информации" class="example-image">
+                            <img src="pictures/bad/photo4.jpg" alt="Плохой пример личной информации" class="example-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card good-example">
+                            <h3 class="example-title"><span class="good-icon">✅</span> Хороший пример</h3>
+                            <ul>
+                                <li><span class="highlight">Минимальная, аккуратная информация:</span> имя, город/страна (без адреса)</li>
+                                <li><span class="highlight">Профессиональное фото:</span> портрет в нейтральном стиле</li>
+                                <li><span class="highlight">Позитивный статус</span> или оставить поле пустым</li>
+                                <li><span class="highlight">Отсутствие личных драм</span> и конфликтов в публичном доступе</li>
+                            </ul>
+                            <img src="pictures/good/personalinformation.png" alt="Хороший пример личной информации" class="example-image">
+                            <img src="pictures/good/icon.png" alt="Хороший пример личной информации" class="example-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="section-title" data-target="section2">2. Хобби и достижения</h2>
+            <div class="section-content" id="section2">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card bad-example">
+                            <h3 class="example-title"><span class="bad-icon">❌</span> Плохой пример</h3>
+                            <ul>
+                                <li>Фото с курением, употреблением алкоголя</li>
+                                <li>Снимки в откровенной одежде без эстетики</li>
+                                <li>Участие в сомнительных вечеринках</li>
+                                <li>Опасные трюки и нарушение правил</li>
+                                <li>Сарказм, хейт и токсичный юмор в постах</li>
+                            </ul>
+                            <img src="pictures/bad/photo3.jpg" alt="Плохой пример личной информации" class="example-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card good-example">
+                            <h3 class="example-title"><span class="good-icon">✅</span> Хороший пример</h3>
+                            <ul>
+                                <li>Фото с <span class="highlight">настоящими увлечениями:</span> спорт, музыка, творчество, путешествия</li>
+                                <li>Указание <span class="highlight">достижений:</span> участие в волонтёрских проектах, конкурсах, фестивалях</li>
+                                <li>Хобби, подчёркивающие <span class="highlight">профессионализм или личностный рост</span></li>
+                                <li>Аккуратный визуал — естественные, качественные фото</li>
+                            </ul>
+                            <img src="pictures/good/hobbies3.png" alt="Хороший пример личной информации" class="example-image">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="section-title" data-target="section3">3. Подписки</h2>
+            <div class="section-content" id="section3">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card bad-example">
+                            <h3 class="example-title"><span class="bad-icon">❌</span> Плохой пример</h3>
+                            <ul>
+                                <li>Подписки на <span class="highlight">токсичные паблики</span> и эротические сообщества</li>
+                                <li><span class="highlight">Радикальные политические страницы</span></li>
+                                <li>Сомнительные паблики с фейками и скамом</li>
+                                <li>Страницы агрессивных блогеров</li>
+                            </ul>
+                            <img src="pictures/bad/subscriptions.jpg" alt="Плохой пример личной информации" class="example-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card good-example">
+                            <h3 class="example-title"><span class="good-icon">✅</span> Хороший пример</h3>
+                            <ul>
+                                <li><span class="highlight">Профессиональные сообщества:</span> медиа, дизайн, бизнес, творчество</li>
+                                <li>Тематические каналы, <span class="highlight">связанные с хобби</span></li>
+                                <li>Паблики университетов и образовательных проектов</li>
+                                <li>Подписки на бренды, <span class="highlight">соответствующие имиджу</span></li>
+                            </ul>
+                            <img src="pictures/good/subs2.jpg" alt="Хороший пример личной информации" class="example-image">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="section-title" data-target="section4">4. Упоминания</h2>
+            <div class="section-content" id="section4">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card bad-example">
+                            <h3 class="example-title"><span class="bad-icon">❌</span> Плохой пример</h3>
+                            <ul>
+                                <li>Видео с провокациями и конфликтами</li>
+                                <li>Мемы или групповые фото в неподобающем виде</li>
+                                <li>Компрометирующие отметки от других людей</li>
+                            </ul>
+                            <img src="pictures/bad/photo2.jpg" alt="Плохой пример личной информации" class="example-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card good-example">
+                            <h3 class="example-title"><span class="good-icon">✅</span> Хороший пример</h3>
+                            <ul>
+                                <li>Участие в мероприятий, мастер-классах, съёмках</li>
+                                <li>Упоминания в новостях в <span class="highlight">нейтральном или позитивном контексте</span></li>
+                                <li><span class="highlight">Профессиональные фото</span> с мероприятий</li>
+                            </ul>
+                            <img src="pictures/good/photo1.jpg" alt="Хороший пример личной информации" class="example-image">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="section-title" data-target="section5">5. Дополнение профиля</h2>
+            <div class="section-content" id="section5">
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <div class="example-card good-example">
+                            <h3 class="example-title"><span class="good-icon">✅</span> Что можно добавить</h3>
+                            <ul>
+                                <li>Качественная аватарка и 3–5 хороших фото</li>
+                                <li>Короткое описание деятельности: «Танцор», «Музыкальный блогер», «Фотограф»</li>
+                                <li>Ссылки на профессиональные соцсети (Telegram, портфолио, YouTube)</li>
+                                <li>Закреплённый пост о текущих проектах или достижениях</li>
+                                <li>Раздел «Музыка» и «Видео» — аккуратно, без лишнего</li>
+                                <li>Настроенная приватность: скрыты фотоальбомы, личные данные</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="section-title" data-target="section6">6. Электронная почта</h2>
+            <div class="section-content" id="section6">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card bad-example">
+                            <h3 class="example-title"><span class="bad-icon">❌</span> Плохой пример</h3>
+                            <ul>
+                                <li><span class="highlight">kisa2008@...</span></li>
+                                <li><span class="highlight">princessa_demon@...</span></li>
+                                <li><span class="highlight">xx_vape_girl_xx@...</span></li>
+                                <li>Смайлики, цифры, лишние буквы</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card good-example">
+                            <h3 class="example-title"><span class="good-icon">✅</span> Хороший пример</h3>
+                            <ul>
+                                <li><span class="highlight">Имя + фамилия:</span> anna.ivanova@...</li>
+                                <li><span class="highlight">Имя + первая буква фамилии:</span> mariya.k@...</li>
+                                <li>Никаких детских или мемных слов</li>
+                                <li>Профессиональный вид для деловой переписки</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="section-title" data-target="section7">7. Фото и место жительства</h2>
+            <div class="section-content" id="section7">
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card bad-example">
+                            <h3 class="example-title"><span class="bad-icon">❌</span> Плохой пример</h3>
+                            <ul>
+                                <li>На фотографиях видно:
+                                    <ul>
+                                        <li>номер школы, подъезд, номер квартиры</li>
+                                        <li>конкретные адресные таблички</li>
+                                        <li>ежедневные маршруты</li>
+                                    </ul>
+                                </li>
+                                <li>Геолокация включена на всех фото</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="example-card good-example">
+                            <h3 class="example-title"><span class="good-icon">✅</span> Хороший пример</h3>
+                            <ul>
+                                <li>Фото вне «привязки» к дому или школе</li>
+                                <li>Никаких точных мест, позволяющих вычислить жильё</li>
+                                <li>Геолокация только на публичных мероприятиях</li>
+                                <li><span class="highlight">Безопасность личного пространства</span></li>
+                            </ul>
+                            
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="conclusion">
+            <h2>Идеальная страница</h2>
+            <p style="color: var(--text-light);">Минимум личной информации, максимум профессиональной. Опрятные фото без курения, откровенности и алкоголя. Подписки на полезные и нейтральные сообщества. Никаких токсичных постов и скандальных сторис. Профиль выглядит аккуратным, спокойным, «деловым», но живым. Приватность настроена. Почта и имя — с профессиональным видом.</p>
+            <div class="mt-4">
+                <span class="badge badge-good">Безопасность</span>
+                <span class="badge badge-good">Профессионализм</span>
+                <span class="badge badge-good">Доверие</span>
+                <span class="badge badge-good">Карьерные возможности</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container">
+        <p>Проект "Цифровой след" | Рекомендации по безопасному и профессиональному ведению соцсетей</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add floating animation to header elements
+            const headerElements = document.querySelectorAll('.header h1, .header .subtitle');
+            headerElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('floating');
+                }, 300 * index);
+            });
+            
+            // Add click event to section titles
+            const sectionTitles = document.querySelectorAll('.section-title');
+            sectionTitles.forEach(title => {
+                title.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const content = document.getElementById(targetId);
+                    
+                    if (content) {
+                        content.classList.toggle('show');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
